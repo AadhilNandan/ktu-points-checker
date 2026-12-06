@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type ChangeEvent } from 'react';
-import { AlertTriangle, Camera, Check, ChevronDown, FileText, Info, Loader2, PenLine, ShieldCheck, Upload } from 'lucide-react';
+import { AlertTriangle, Camera, Check, ChevronDown, FileText, Info, Loader2, PenLine, RotateCcw, ShieldCheck, Upload } from 'lucide-react';
 import { GROUP_INFO, RULE_BY_ID, type GroupId } from '../data/rules';
 import { analyze, pointsFor, type Analysis, type Candidate } from '../lib/analyze';
 import type { ReadProgress, ReadResult } from '../lib/reader';
@@ -257,6 +257,9 @@ export function CheckView({
     <div className="grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-12">
       {/* The verdict comes first for screen readers and on phones. */}
       <div className="min-w-0">
+        <button type="button" onClick={reset} className="btn-quiet no-print -ml-3 mb-3 px-3 sm:mb-4">
+          <RotateCcw size={16} /> Check another certificate
+        </button>
         {nothingFound && (
           <div className="mb-6">
             <Note tone="warn" icon={<AlertTriangle size={16} />}>
