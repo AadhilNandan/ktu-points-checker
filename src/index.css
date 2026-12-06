@@ -1,0 +1,48 @@
+@import '@fontsource-variable/archivo/wdth.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: 'tnum' 0;
+  }
+  :focus-visible { outline: 2px solid theme('colors.stamp.DEFAULT'); outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: theme('colors.stamp.soft'); }
+}
+
+@layer components {
+  /* Condensed, heavy Archivo: headlines and the big numbers. */
+  .display { font-stretch: 72%; font-weight: 800; letter-spacing: -0.015em; }
+  .numeral { font-stretch: 75%; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+  .panel { @apply bg-paper-raised border border-paper-rule rounded-lg; }
+
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md px-4 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-stamp text-white hover:bg-[#2C37A8]; }
+  .btn-quiet { @apply btn text-ink-soft hover:bg-paper-sunk hover:text-ink; }
+  .btn-line { @apply btn border border-paper-edge bg-paper-raised text-ink hover:border-ink-faint; }
+
+  .field { @apply min-h-[44px] w-full rounded-md border border-paper-edge bg-paper-raised px-3 text-base text-ink placeholder:text-ink-faint focus:border-stamp focus:outline-none; }
+  .label { @apply mb-1.5 block text-sm font-semibold text-ink-soft; }
+}
+
+@keyframes stamp-land {
+  0% { opacity: 0; transform: rotate(-12deg) scale(1.12); }
+  60% { opacity: 1; transform: rotate(-5deg) scale(0.98); }
+  100% { opacity: 1; transform: rotate(-6deg) scale(1); }
+}
+.stamp-land { animation: stamp-land 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp-land { animation: none; transform: rotate(-6deg); }
+  * { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+}
