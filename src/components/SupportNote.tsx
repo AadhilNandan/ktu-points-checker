@@ -27,55 +27,66 @@ export function SupportNote() {
     } catch { /* clipboard blocked: the ID is visible to copy by hand */ }
   };
 
+  const copyLabel = copied ? 'Copied' : 'Copy UPI ID';
+  const copyIcon = copied ? <Check size={16} className="text-ok" /> : <Copy size={16} />;
+
   return (
     <section className="no-print mx-auto max-w-6xl px-5 pb-8" aria-labelledby="support-h">
-      <div className="flex flex-col gap-5 border-t-2 border-ink pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-start gap-3.5">
-          <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-stamp-soft text-stamp">
-            <Coffee size={22} />
-          </span>
+      {canSupport && (
+        <div className="grid gap-6 border-t-2 border-ink pt-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-10">
           <div>
-            <h2 id="support-h" className="display text-xl">{canSupport ? 'Buy me a coffee' : `Made by ${AUTHOR.name}`}</h2>
-            <p className="mt-0.5 max-w-[46ch] text-sm text-ink-soft">
-              {canSupport && 'This site is free, has no ads and never sees your certificates. If it saved you a trip to the handbook, a coffee keeps it running. '}
-              Made by {AUTHOR.name}, a KTU student.
+            <h2 id="support-h" className="display flex items-center gap-3 text-xl">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-stamp-soft text-stamp"><Coffee size={19} /></span>
+              Buy me a coffee
+            </h2>
+            <p className="mt-2 max-w-[52ch] text-sm text-ink-soft">
+              This site is free, has no ads and never sees your certificates. If it saved you a trip to the handbook, a coffee keeps it running.
             </p>
-            {AUTHOR.githubUrl && (
-              <a href={AUTHOR.githubUrl} target="_blank" rel="noopener noreferrer" className="btn-line mt-3 px-3.5">
-                <GitHubMark /> {AUTHOR.name} on GitHub
-              </a>
-            )}
-          </div>
-        </div>
-        <div className="flex flex-wrap items-center gap-2 sm:justify-end">
-          {url && (
-            <a href={url} target="_blank" rel="noopener noreferrer" className="btn-primary">
-              <Coffee size={17} /> Buy me a coffee
-            </a>
-          )}
-          {upiId && (
-            <>
-              <a href={upiLink} className="btn-line sm:hidden">Pay with UPI</a>
-              {/* Laptops can't open a UPI app, so give them something to scan. */}
-              {upiQr && (
-                <figure className="hidden items-center gap-4 sm:flex">
-                  <img src={upiQr} alt={`UPI QR code for ${upiId}`} width={152} height={171} className="rounded-md border border-paper-rule bg-white" />
-                  <figcaption className="w-[11rem] text-sm text-ink-soft">
-                    Scan with GPay, PhonePe, Paytm or any UPI app.
-                    <button type="button" onClick={copy} className="btn-quiet -ml-3 mt-1 min-h-[40px] whitespace-nowrap px-3 text-sm" aria-label={`Copy UPI ID ${upiId}`}>
-                      {copied ? <Check size={15} className="text-ok" /> : <Copy size={15} />} {copied ? 'Copied' : 'Copy UPI ID'}
-                    </button>
-                  </figcaption>
-                </figure>
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              {url && (
+                <a href={url} target="_blank" rel="noopener noreferrer" className="btn-primary">
+                  <Coffee size={17} /> Buy me a coffee
+                </a>
               )}
-              <button type="button" onClick={copy} className={`btn-quiet ${upiQr ? 'sm:hidden' : ''}`} aria-label={`Copy UPI ID ${upiId}`}>
-                {copied ? <Check size={16} className="text-ok" /> : <Copy size={16} />}
-                <span className="font-semibold text-ink">{upiId}</span>
-              </button>
-            </>
+              {upiId && (
+                <>
+                  <a href={upiLink} className={`${url ? 'btn-line' : 'btn-primary'} sm:hidden`}>Pay with UPI</a>
+                  <button type="button" onClick={copy} className={`btn-line ${upiQr ? 'sm:hidden' : ''}`} aria-label={`Copy UPI ID ${upiId}`}>
+                    {copyIcon} {copyLabel}
+                  </button>
+                </>
+              )}
+            </div>
+            {upiId && <p className={`mt-2 text-sm text-ink-faint ${upiQr ? 'sm:hidden' : ''}`}>UPI ID: <span className="font-semibold text-ink-soft">{upiId}</span></p>}
+          </div>
+
+          {/* Laptops can't open a UPI app, so give them something to scan. */}
+          {upiId && upiQr && (
+            <figure className="hidden items-center gap-4 sm:flex">
+              <img src={upiQr} alt={`UPI QR code for ${upiId}`} width={152} height={171} className="rounded-md border border-paper-rule bg-white" />
+              <figcaption className="w-[11rem] text-sm text-ink-soft">
+                Scan with GPay, PhonePe, Paytm or any UPI app.
+                <button type="button" onClick={copy} className="btn-quiet -ml-3 mt-1 min-h-[40px] whitespace-nowrap px-3 text-sm" aria-label={`Copy UPI ID ${upiId}`}>
+                  {copyIcon} {copyLabel}
+                </button>
+              </figcaption>
+            </figure>
           )}
         </div>
-      </div>
+      )}
+
+      {/* Who made it: its own row, so support and credit don't compete. */}
+      {AUTHOR.githubUrl && (
+        <div className={`flex flex-wrap items-center justify-between gap-x-6 gap-y-3 ${canSupport ? 'mt-6 border-t border-paper-rule pt-5' : 'border-t-2 border-ink pt-6'}`}>
+          <p className="text-sm text-ink-soft">
+            {!canSupport && <span id="support-h" className="sr-only">About</span>}
+            Made by <span className="font-semibold text-ink">{AUTHOR.name}</span>, a KTU student.
+          </p>
+          <a href={AUTHOR.githubUrl} target="_blank" rel="noopener noreferrer" className="btn-line px-3.5">
+            <GitHubMark /> {AUTHOR.name} on GitHub
+          </a>
+        </div>
+      )}
     </section>
   );
 }

@@ -154,8 +154,7 @@ export default function App() {
       <footer className="no-print mx-auto max-w-6xl px-5 pb-10 text-sm text-ink-faint">
         <p>Not an official KTU tool. Based on the KTU Activity Points Handbook, 2024 Scheme. Your Senior Faculty Advisor has the final say.</p>
         <p className="mt-2">
-          Made by <a href={AUTHOR.githubUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink-soft underline underline-offset-2 hover:text-ink">{AUTHOR.name}</a>.
-          {' '}The code is open on <a href={AUTHOR.repoUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink-soft underline underline-offset-2 hover:text-ink">GitHub</a>.
+          The code is open on <a href={AUTHOR.repoUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink-soft underline underline-offset-2 hover:text-ink">GitHub</a>.
         </p>
       </footer>
 
