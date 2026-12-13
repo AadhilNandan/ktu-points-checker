@@ -1,5 +1,9 @@
 # KTU Points Checker
 
+[Open the app](https://ktu-points-checker.vercel.app/) · [Sample certificates](samples) · [Matching tests](src/lib/analyze.test.ts)
+
+Try the sample internship PDF first. Compare the proposed category and evidence requirements with the handbook before recording points.
+
 A website that tells KTU students how many activity points a certificate is worth,
 under the **KTU Activity Points Handbook, 2024 Scheme** (B.Tech, B.Des, BBA, BCA).
 
